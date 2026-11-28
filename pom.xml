@@ -6,7 +6,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.example</groupId>
+    <groupId>com.kostyakopchan</groupId>
     <artifactId>javaAutomation</artifactId>
     <version>1.0-SNAPSHOT</version>
 
@@ -25,7 +25,7 @@
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>4.25.0</version>
+            <version>4.28.0</version>
         </dependency>
         <dependency>
             <groupId>io.github.bonigarcia</groupId>
