@@ -12,15 +12,32 @@ public class LoginTest extends BaseTest {
         Assert.assertEquals(title, "Swag Labs", "Page title is incorrect");
     }
 
-    @Test
+    @Test(description = "Verify error message appears with invalid credentials")
     public void testLoginWithInvalidCredentials() {
         LoginPage loginPage = new LoginPage(driver);
 
-        loginPage.login("wrong_user", "wrong_password");
+        if (loginPage.isLoginPageLoaded()){
+            loginPage.login("wrong_user", "wrong_password");
 
-        String errorMessage = loginPage.getErrorMessage();
+            String errorMessage = loginPage.getErrorMessage();
 
-        Assert.assertEquals(errorMessage, "Epic sadface: Username and password do not match any user in this service",
-                "Error message dosen't fit requirements.");
+            Assert.assertEquals(errorMessage, "Epic sadface: Username and password do not match any user in this service",
+                    "Error message dosen't fit requirements.");
+        } else {
+            Assert.assertTrue(loginPage.isLoginPageLoaded(), "Login Page is not loaded.");
+        }
+    }
+
+    @Test(description = "Verify successful login with valid credentials")
+    public void testLoginWithValidCredentials() {
+        LoginPage loginPage = new LoginPage(driver);
+
+        if (loginPage.isLoginPageLoaded()){
+            loginPage.login("standard_user", "secret_sauce");
+
+            Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"), "Login unsucceeded.");
+        } else {
+            Assert.assertTrue(loginPage.isLoginPageLoaded(), "Login Page is not loaded.");
+        }
     }
 }

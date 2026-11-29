@@ -5,7 +5,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 public class LoginPage {
-    protected WebDriver webDriver;
+    protected WebDriver driver;
 
     @FindBy(id="user-name")
     private WebElement usernameInput;
@@ -20,7 +20,7 @@ public class LoginPage {
     private WebElement errorMessageBox;
 
     public LoginPage(WebDriver webDriver) {
-        this.webDriver = webDriver;
+        this.driver = webDriver;
         PageFactory.initElements(webDriver, this);
     }
 
