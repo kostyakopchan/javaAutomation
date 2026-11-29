@@ -10,19 +10,18 @@ public class BaseTest {
     protected WebDriver driver;
 
     @BeforeMethod
-    public void driverInit(){
+    public void setUp(){
         WebDriverManager.chromedriver().setup();
-
-        this.driver = new ChromeDriver();
-
-        this.driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-
-        this.driver.get("https://www.saucedemo.com/");
-
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        driver.get("https://www.saucedemo.com/");
     }
 
     @AfterMethod
-    public void driverQuit(){
-        this.driver.quit();
+    public void tearDown(){
+        if (driver != null){
+            driver.quit();
+        }
     }
 }
