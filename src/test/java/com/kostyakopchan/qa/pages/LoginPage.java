@@ -39,9 +39,9 @@ public class LoginPage {
     }
 
     public void login(String username, String password) {
-        usernameInput.sendKeys(username);
-        passwordInput.sendKeys(password);
-        loginButton.click();
+        enterUsername(username);
+        enterPassword(password);
+        clickLoginButton();
     }
 
     public String getErrorMessage() {
