@@ -1,7 +1,6 @@
 package com.kostyakopchan.qa.tests;
 import com.kostyakopchan.qa.base.BaseTest;
 import com.kostyakopchan.qa.pages.LoginPage;
-import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
