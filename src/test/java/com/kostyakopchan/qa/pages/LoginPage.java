@@ -45,7 +45,14 @@ public class LoginPage {
     }
 
     public String getErrorMessage() {
-        return errorMessageBox.getText();
+        if (errorMessageBox.isDisplayed()) {
+            return errorMessageBox.getText();
+        }
+        return "";
+    }
+
+    public boolean isLoginPageLoaded() {
+        return loginButton.isDisplayed();
     }
 
 }
