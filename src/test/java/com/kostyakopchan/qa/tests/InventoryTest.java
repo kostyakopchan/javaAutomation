@@ -15,48 +15,35 @@ public class InventoryTest extends BaseTest {
         loginPage.login("standard_user", "secret_sauce");
     }
 
-    @Test
+    @Test(description = "Verify count of items on page.")
     public void testInventoryCount() {
         InventoryPage inventoryPage = new InventoryPage(driver);
 
-        Assert.assertTrue(inventoryPage.getProductCount() == 6, "Items on page != 6");
+        Assert.assertEquals(inventoryPage.getProductCount(), 6, "Items on page != 6");
     }
 
-    @Test
+    @Test(description = "Verify product add to cart logic.")
     public void testAddProductToCart() {
         InventoryPage inventoryPage = new InventoryPage(driver);
 
         inventoryPage.clickAddToCartForProduct("Sauce Labs Backpack");
 
-        Assert.assertTrue(inventoryPage.getAddToCartText("Sauce Labs Backpack").equals("Remove"),
+        Assert.assertEquals(inventoryPage.getAddToCartText("Sauce Labs Backpack"), "Remove",
                 "Button wasn't changed or changed not to \"Remove\"");
     }
 
-    @Test
+    @Test(description = "Verify all products have non-empty prices with $ symbol")
     public void testVerifyProductPrices() {
         InventoryPage inventoryPage = new InventoryPage(driver);
 
-        int counter = 0;
+        for (WebElement item : inventoryPage.getItemsList()) {
+            String productName = inventoryPage.getProductName(item);
+            String productPrice = inventoryPage.getProductPrice(productName);
 
-        String firstItemName = inventoryPage.getProductName(inventoryPage.getItemsList().get(0));
-        String firstItemPrice = inventoryPage.getProductPrice(firstItemName);
-
-        String itemName = inventoryPage.getProductName(inventoryPage.getItemsList().get(counter));
-        String itemPrice = inventoryPage.getProductPrice(itemName);
-
-
-        if (firstItemPrice.contains("$")) {
-            for (WebElement item : inventoryPage.getItemsList()) {
-
-                Assert.assertTrue(itemPrice != "",
-                        "Price for product \"" + itemName + "\" is empty");
-
-                counter++;
-            }
-
+            Assert.assertFalse(productPrice.isEmpty(),
+                    "Price for product \"" + productName + "\" is empty");
+            Assert.assertTrue(productPrice.contains("$"),
+                    "Price for product \"" + productName + "\" doesn't contain $ symbol");
         }
-
     }
-
-
 }

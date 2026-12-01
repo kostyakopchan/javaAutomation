@@ -1,16 +1,21 @@
 package com.kostyakopchan.qa.pages;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 import java.util.List;
 
 public class InventoryPage {
-    protected WebDriver driver;
-    protected List<WebElement> itemsList;
+    private WebDriver driver;
+
+    private WebElement waitForElement(By locator) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+    }
 
     @FindBy(id="inventory_container")
     private WebElement inventoryContainer;
@@ -18,16 +23,14 @@ public class InventoryPage {
     public InventoryPage(WebDriver webDriver) {
         this.driver = webDriver;
         PageFactory.initElements(driver, this);
-        this.itemsList = inventoryContainer.findElements(By.cssSelector("[data-test='inventory-item']"));
     }
 
     public List<WebElement> getItemsList() {
-        return this.itemsList;
+        return inventoryContainer.findElements(By.cssSelector("[data-test='inventory-item']"));
     }
 
     public int getProductCount() {
-        return itemsList.size();
-
+        return getItemsList().size();
     }
 
     public String getProductName(WebElement itemOnPage) {
@@ -37,16 +40,17 @@ public class InventoryPage {
     }
 
     public WebElement getProductByName(String productName) {
-        String itemXpath = "//div[contains(@class, 'inventory_item')]//div[text()='" + productName + "']";
-
+        String itemXpath = "//div[@class='inventory_item'][.//div[text()='" + productName + "']]";
         return inventoryContainer.findElement(By.xpath(itemXpath));
     }
 
-    public void clickAddToCartForProduct(String productName) {
+    private WebElement getAddToCartButton(String productName) {
         String buttonXpath = "//div[text()='" + productName + "']/ancestor::div[@class='inventory_item']//button[contains(@class, 'btn_inventory')]";
-        WebElement addToCartButton = inventoryContainer.findElement(By.xpath(buttonXpath));
+        return inventoryContainer.findElement(By.xpath(buttonXpath));
+    }
 
-        addToCartButton.click();
+    public void clickAddToCartForProduct(String productName) {
+        getAddToCartButton(productName).click();
     }
 
     public String getProductPrice(String productName) {
@@ -56,10 +60,7 @@ public class InventoryPage {
     }
 
     public String getAddToCartText(String productName) {
-        String buttonXpath = "//div[text()='" + productName + "']/ancestor::div[@class='inventory_item']//button[contains(@class, 'btn_inventory')]";
-        WebElement addToCartButton = inventoryContainer.findElement(By.xpath(buttonXpath));
-
-        return addToCartButton.getText();
+        return getAddToCartButton(productName).getText();
     }
 
 }
