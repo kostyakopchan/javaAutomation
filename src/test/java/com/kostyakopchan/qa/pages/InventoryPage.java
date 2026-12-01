@@ -63,4 +63,8 @@ public class InventoryPage {
         return getAddToCartButton(productName).getText();
     }
 
+    public void clickCartIcon() {
+        driver.findElement(By.cssSelector("[data-test='shopping-cart-link']")).click();
+    }
+
 }
