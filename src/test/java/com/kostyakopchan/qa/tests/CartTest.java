@@ -4,13 +4,9 @@ import com.kostyakopchan.qa.base.BaseTest;
 import com.kostyakopchan.qa.pages.CartPage;
 import com.kostyakopchan.qa.pages.InventoryPage;
 import com.kostyakopchan.qa.pages.LoginPage;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
 
 public class CartTest extends BaseTest {
 
@@ -45,15 +41,9 @@ public class CartTest extends BaseTest {
     @Test
     public void testCheckout() {
         CartPage cartPage = new CartPage(driver);
-
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         cartPage.clickCheckoutButton();
-
-        wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/checkout-step-one.html"));
-
-        String currentUrl = driver.getCurrentUrl();
-        Assert.assertTrue(currentUrl.contains("/checkout-step-one.html"),
-                "Checkout page wasn't opened! Current URL: " + currentUrl);
+        Assert.assertTrue(driver.getCurrentUrl().contains("checkout-step-one.html"),
+                "Checkout page wasn't opened!");
     }
 
 }

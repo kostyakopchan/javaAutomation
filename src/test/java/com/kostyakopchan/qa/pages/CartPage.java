@@ -65,7 +65,9 @@ public class CartPage {
     }
 
     public void clickCheckoutButton() {
-        driver.findElement(By.xpath("//*[@id='checkout']")).click();
+        waitForElement(By.id("checkout")).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.urlContains("checkout-step-one.html"));
     }
 
     public boolean isProductInCart(String productName) {
