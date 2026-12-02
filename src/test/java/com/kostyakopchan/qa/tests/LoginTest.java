@@ -1,4 +1,5 @@
 package com.kostyakopchan.qa.tests;
+
 import com.kostyakopchan.qa.base.BaseTest;
 import com.kostyakopchan.qa.pages.LoginPage;
 import com.kostyakopchan.qa.utils.CsvReader;
@@ -10,7 +11,10 @@ public class LoginTest extends BaseTest {
 
     @DataProvider(name = "loginData")
     public Object[][] getLoginData() {
-        return CsvReader.readCsv("src/test/resources/testdata/loginData.csv");
+        String filePath = getClass().getClassLoader()
+                .getResource("testdata/loginData.csv")
+                .getPath();
+        return CsvReader.readCsv(filePath);
     }
 
     @Test
@@ -50,18 +54,24 @@ public class LoginTest extends BaseTest {
 
     @Test(dataProvider = "loginData")
     public void testLoginWithDifferentUsers(String username, String password, boolean shouldSucceed, String description) {
+
+        System.out.println("\n=== Testing: " + description + " ===");
+        System.out.println("Username: " + username + ", Expected success: " + shouldSucceed);
+
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(username, password);
 
         if (shouldSucceed) {
-            // Проверка успешного логина
+
             Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"),
-                    "Login should succeed for: " + username);
+                    "Login should succeed for user: " + username);
+            System.out.println("✓ Login successful as expected");
         } else {
-            // Проверка сообщения об ошибке
+
             String errorMessage = loginPage.getErrorMessage();
             Assert.assertFalse(errorMessage.isEmpty(),
-                    "Error message should be displayed for: " + username);
+                    "Error message should be displayed for user: " + username);
+            System.out.println("✓ Error message displayed as expected: " + errorMessage);
         }
     }
 }
