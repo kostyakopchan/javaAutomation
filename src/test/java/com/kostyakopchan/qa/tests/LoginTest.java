@@ -1,10 +1,17 @@
 package com.kostyakopchan.qa.tests;
 import com.kostyakopchan.qa.base.BaseTest;
 import com.kostyakopchan.qa.pages.LoginPage;
+import com.kostyakopchan.qa.utils.CsvReader;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
+
+    @DataProvider(name = "loginData")
+    public Object[][] getLoginData() {
+        return CsvReader.readCsv("src/test/resources/testdata/loginData.csv");
+    }
 
     @Test
     public void testPageTitle() {
@@ -38,6 +45,23 @@ public class LoginTest extends BaseTest {
             Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"), "Login unsucceeded.");
         } else {
             Assert.assertTrue(loginPage.isLoginPageLoaded(), "Login Page is not loaded.");
+        }
+    }
+
+    @Test(dataProvider = "loginData")
+    public void testLoginWithDifferentUsers(String username, String password, boolean shouldSucceed, String description) {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login(username, password);
+
+        if (shouldSucceed) {
+            // Проверка успешного логина
+            Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"),
+                    "Login should succeed for: " + username);
+        } else {
+            // Проверка сообщения об ошибке
+            String errorMessage = loginPage.getErrorMessage();
+            Assert.assertFalse(errorMessage.isEmpty(),
+                    "Error message should be displayed for: " + username);
         }
     }
 }

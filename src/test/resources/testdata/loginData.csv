@@ -1,0 +1,5 @@
+username,password,shouldSucceed,description
+standard_user,secret_sauce,true,Standard user should login successfully
+locked_out_user,secret_sauce,false,Locked out user should see error
+problem_user,secret_sauce,true,Problem user should login but with issues
+invalid_user,wrong_password,false,Invalid credentials should show error
