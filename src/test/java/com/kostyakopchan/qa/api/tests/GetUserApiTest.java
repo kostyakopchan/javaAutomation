@@ -1,31 +1,25 @@
 package com.kostyakopchan.qa.api.tests;
 
+import com.kostyakopchan.qa.api.base.BaseApiTest;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
-import io.restassured.RestAssured;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
-public class GetUserApiTest {
-
-    @BeforeClass
-    public void setUp() {
-        RestAssured.baseURI = "https://reqres.in";
-    }
+public class GetUserApiTest extends BaseApiTest {
 
     @Feature("User API")
     @Story("Get user by ID")
     @Description("Verify that GET request returns correct user data")
     @Test
     public void shouldGetUserById() {
-        given()
+        baseRequest()
                 .when()
-                .get("/api/users/2")
+                .log().all()
+                .get(USERS_ENDPOINT + "/2")
                 .then()
                 .log().all()
                 .statusCode(200)

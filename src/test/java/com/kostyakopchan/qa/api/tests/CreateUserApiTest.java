@@ -1,25 +1,17 @@
 package com.kostyakopchan.qa.api.tests;
 
+import com.kostyakopchan.qa.api.base.BaseApiTest;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.Map;
 
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
-public class CreateUserApiTest {
-
-    @BeforeClass
-    public void setUp() {
-        RestAssured.baseURI = "https://reqres.in";
-    }
+public class CreateUserApiTest extends BaseApiTest {
 
     @Feature("User API")
     @Story("Create new user")
@@ -31,12 +23,11 @@ public class CreateUserApiTest {
                 "name", "morpheus",
                 "job", "leader"
         );
-            given()
-                    .log().all()
-                    .contentType(ContentType.JSON)
+
+            baseRequest()
                     .body(createUserBody)
                     .when()
-                    .post("/api/users")
+                    .post(USERS_ENDPOINT)
                     .then()
                     .log().all()
                     .statusCode(201)
