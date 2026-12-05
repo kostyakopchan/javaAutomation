@@ -11,7 +11,9 @@ import org.testng.annotations.Test;
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.*;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.isEmptyString;
 
 public class UpdateUserApiTest {
 
@@ -31,6 +33,7 @@ public class UpdateUserApiTest {
                 "job", "zion resident"
         );
         given()
+                .log().all()
                 .contentType(ContentType.JSON)
                 .body(updatedBody)
                 .when()
@@ -45,7 +48,7 @@ public class UpdateUserApiTest {
 
     @Feature("User API")
     @Story("Delete user by ID")
-    @Description("Verify that DELETE request changes user")
+    @Description("Verify that DELETE request removes user")
     @Test
     public void shouldDeleteUser() {
 

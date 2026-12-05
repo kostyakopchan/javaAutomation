@@ -22,7 +22,7 @@ public class GetUserApiTest {
     @Story("Get user by ID")
     @Description("Verify that GET request returns correct user data")
     @Test
-    public void testGetUserById() {
+    public void shouldGetUserById() {
         given()
                 .when()
                 .get("/api/users/2")

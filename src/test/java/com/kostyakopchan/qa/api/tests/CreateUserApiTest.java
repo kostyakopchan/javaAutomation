@@ -22,18 +22,19 @@ public class CreateUserApiTest {
     }
 
     @Feature("User API")
-    @Story("Create user by ID")
+    @Story("Create new user")
     @Description("Verify that POST request creates user")
     @Test
     public void shouldCreateUser() {
 
-        Map<String, String> updatedBody = Map.of(
+        Map<String, String> createUserBody = Map.of(
                 "name", "morpheus",
                 "job", "leader"
         );
             given()
+                    .log().all()
                     .contentType(ContentType.JSON)
-                    .body(updatedBody)
+                    .body(createUserBody)
                     .when()
                     .post("/api/users")
                     .then()
