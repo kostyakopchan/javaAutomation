@@ -14,15 +14,15 @@ import static org.hamcrest.Matchers.notNullValue;
 public class GetUserApiTest {
 
     @BeforeClass
-    public void setup() {
+    public void setUp() {
         RestAssured.baseURI = "https://reqres.in";
     }
 
     @Feature("User API")
     @Story("Get user by ID")
     @Description("Verify that GET request returns correct user data")
-    @Test(description = "Verify that GET request returns correct user data")
-    public void shouldGetUserById() {
+    @Test
+    public void testGetUserById() {
         given()
                 .when()
                 .get("/api/users/2")
