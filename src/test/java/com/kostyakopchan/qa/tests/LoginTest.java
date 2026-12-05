@@ -3,10 +3,12 @@ package com.kostyakopchan.qa.tests;
 import com.kostyakopchan.qa.base.BaseTest;
 import com.kostyakopchan.qa.pages.LoginPage;
 import com.kostyakopchan.qa.utils.CsvReader;
+import io.qameta.allure.Feature;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+@Feature("Логин")
 public class LoginTest extends BaseTest {
 
     @DataProvider(name = "loginData")
@@ -17,13 +19,13 @@ public class LoginTest extends BaseTest {
         return CsvReader.readCsv(filePath);
     }
 
-    @Test
+    @Test(description = "Проверка хэдера на странице")
     public void testPageTitle() {
         String title = driver.getTitle();
         Assert.assertEquals(title, "Swag Labs", "Page title is incorrect");
     }
 
-    @Test(description = "Verify error message appears with invalid credentials")
+    @Test(description = "Проверка ошибки при некорректных кредах")
     public void testLoginWithInvalidCredentials() {
         LoginPage loginPage = new LoginPage(driver);
 
@@ -39,7 +41,7 @@ public class LoginTest extends BaseTest {
         }
     }
 
-    @Test(description = "Verify successful login with valid credentials")
+    @Test(description = "Проверка успешного логина")
     public void testLoginWithValidCredentials() {
         LoginPage loginPage = new LoginPage(driver);
 
@@ -52,7 +54,7 @@ public class LoginTest extends BaseTest {
         }
     }
 
-    @Test(dataProvider = "loginData")
+    @Test(dataProvider = "loginData", description = "Проверка логина разными пользователями")
     public void testLoginWithDifferentUsers(String username, String password, boolean shouldSucceed, String description) {
 
         System.out.println("\n=== Testing: " + description + " ===");

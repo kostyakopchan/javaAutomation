@@ -1,5 +1,6 @@
 package com.kostyakopchan.qa.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -23,23 +24,28 @@ public class CartPage {
         PageFactory.initElements(driver, this);
     }
 
+    @Step("Ожидание появления элемента на странице по локатору")
     private WebElement waitForElement(By locator) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
+    @Step("Получение списка товаров в корзине")
     public List<WebElement> getItemsList() {
         return cartContainer.findElements(By.cssSelector("[data-test='inventory-item']"));
     }
 
+    @Step("Получение количества товаров в корзине")
     public int getCartItemsCount() {
         return getItemsList().size();
     }
 
+    @Step("Поиск кнопки удаления товара из корзины")
     public WebElement getRemoveButton(WebElement item) {
         return item.findElement(By.cssSelector("[class='btn btn_secondary btn_small cart_button']"));
     }
 
+    @Step("Получение имен товаров в корзине")
     public List<String> getProductsNames(List<WebElement> itemsList) {
         List<String> productsList = new ArrayList<>();
 
@@ -49,10 +55,12 @@ public class CartPage {
         return productsList;
     }
 
+    @Step("Получение имени товара в корзине")
     public String getProductName (WebElement item) {
         return item.findElement(By.cssSelector("[data-test='inventory-item-name']")).getText();
     }
 
+    @Step("Удаление товара из корзины")
     public void removeProduct(String productName) {
         List<WebElement> elements = getItemsList();
 
@@ -64,12 +72,14 @@ public class CartPage {
         }
     }
 
+    @Step("Переход к оформлению покупки")
     public void clickCheckoutButton() {
         waitForElement(By.id("checkout")).click();
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.urlContains("checkout-step-one.html"));
     }
 
+    @Step("Проверка наличия товара в корзине")
     public boolean isProductInCart(String productName) {
         return getProductsNames(getItemsList()).contains(productName);
     }
