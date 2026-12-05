@@ -4,10 +4,12 @@ import com.kostyakopchan.qa.base.BaseTest;
 import com.kostyakopchan.qa.pages.CartPage;
 import com.kostyakopchan.qa.pages.InventoryPage;
 import com.kostyakopchan.qa.pages.LoginPage;
+import io.qameta.allure.Feature;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+@Feature("Корзина с товарами")
 public class CartTest extends BaseTest {
 
     @BeforeMethod
@@ -22,14 +24,14 @@ public class CartTest extends BaseTest {
         inventoryPage.clickCartIcon();
     }
 
-    @Test
+    @Test(description = "Проверка количества товаров в корзине")
     public void testProductsAmount() {
         CartPage cartPage = new CartPage(driver);
 
         Assert.assertEquals(cartPage.getCartItemsCount(), 2, "Products list on page != 2");
     }
 
-    @Test
+    @Test(description = "Проверка удаления товара из корзины")
     public void testItemDeletion() {
         CartPage cartPage = new CartPage(driver);
 
@@ -38,7 +40,7 @@ public class CartTest extends BaseTest {
         Assert.assertEquals(cartPage.getCartItemsCount(), 1, "Products list on page != 1");
     }
 
-    @Test
+    @Test(description = "Проверка перехода к странице оформления заказа")
     public void testCheckout() {
         CartPage cartPage = new CartPage(driver);
         cartPage.clickCheckoutButton();
