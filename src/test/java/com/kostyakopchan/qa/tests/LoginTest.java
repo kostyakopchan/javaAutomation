@@ -13,10 +13,7 @@ public class LoginTest extends BaseTest {
 
     @DataProvider(name = "loginData")
     public Object[][] getLoginData() {
-        String filePath = getClass().getClassLoader()
-                .getResource("testdata/loginData.csv")
-                .getPath();
-        return CsvReader.readCsv(filePath);
+        return CsvReader.readCsv("testdata/loginData.csv");
     }
 
     @Test(description = "Проверка хэдера на странице")
