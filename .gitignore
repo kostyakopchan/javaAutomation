@@ -16,3 +16,4 @@ Thumbs.db
 # Allure results
 target/allure-results/
 allure-report/
+/.allure/
