@@ -1,16 +1,15 @@
 package com.kostyakopchan.qa.api.tests;
 
 import com.kostyakopchan.qa.api.base.BaseApiTest;
+import com.kostyakopchan.qa.api.models.User;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
 
-import java.util.Map;
-
+import static org.hamcrest.Matchers.blankOrNullString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
-import static org.hamcrest.Matchers.isEmptyString;
 
 public class UpdateUserApiTest extends BaseApiTest {
 
@@ -20,13 +19,10 @@ public class UpdateUserApiTest extends BaseApiTest {
     @Test
     public void shouldUpdateUser() {
 
-        Map<String, String> updateUserBody = Map.of(
-                "name", "morpheus",
-                "job", "zion resident"
-        );
+        User user = new User("morpheus", "zion resident");
 
         baseRequest()
-                .body(updateUserBody)
+                .body(user)
                 .when()
                 .put(USERS_ENDPOINT + "/2")
                 .then()
@@ -50,6 +46,6 @@ public class UpdateUserApiTest extends BaseApiTest {
                 .then()
                 .log().all()
                 .statusCode(204)
-                .body(isEmptyString());
+                .body(blankOrNullString());
     }
 }

@@ -1,15 +1,16 @@
 package com.kostyakopchan.qa.api.tests;
 
 import com.kostyakopchan.qa.api.base.BaseApiTest;
+import com.kostyakopchan.qa.api.models.User;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
 
-import java.util.Map;
-
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.testng.AssertJUnit.assertEquals;
+import static org.testng.AssertJUnit.assertNotNull;
 
 public class CreateUserApiTest extends BaseApiTest {
 
@@ -19,21 +20,22 @@ public class CreateUserApiTest extends BaseApiTest {
     @Test
     public void shouldCreateUser() {
 
-        Map<String, String> createUserBody = Map.of(
-                "name", "morpheus",
-                "job", "leader"
-        );
+        User user = new User("morpheus", "leader");
 
-            baseRequest()
-                    .body(createUserBody)
+            User responseUser = baseRequest()
+                    .body(user)
                     .when()
                     .post(USERS_ENDPOINT)
                     .then()
                     .log().all()
                     .statusCode(201)
-                    .body("name", equalTo("morpheus"))
-                    .body("job", equalTo("leader"))
-                    .body("id", notNullValue())
-                    .body("createdAt", notNullValue());
+                    .extract()
+                    .as(User.class);
+
+
+        assertEquals(responseUser.getName(), "morpheus");
+        assertEquals(responseUser.getJob(), "leader");
+        assertNotNull(responseUser.getId());
+        assertNotNull(responseUser.getCreatedAt());
     }
 }

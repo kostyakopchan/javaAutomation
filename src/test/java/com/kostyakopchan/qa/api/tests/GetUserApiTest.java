@@ -18,7 +18,6 @@ public class GetUserApiTest extends BaseApiTest {
     public void shouldGetUserById() {
         baseRequest()
                 .when()
-                .log().all()
                 .get(USERS_ENDPOINT + "/2")
                 .then()
                 .log().all()
