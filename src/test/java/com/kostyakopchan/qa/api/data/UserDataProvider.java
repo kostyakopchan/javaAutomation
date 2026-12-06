@@ -27,7 +27,7 @@ public class UserDataProvider {
 
             if (rows.size() < 2) {
                 throw new RuntimeException("CSV file is empty or contains only header");
-            } else {
+            }
 
             for (int i = 1; i < rows.size(); i++) {
                 data[i - 1][0] = rows.get(i)[0]; // name
@@ -35,7 +35,6 @@ public class UserDataProvider {
             }
 
             return data;
-            }
         }
     }
-    }
+}
