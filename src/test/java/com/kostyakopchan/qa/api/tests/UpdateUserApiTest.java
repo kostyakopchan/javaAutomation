@@ -2,6 +2,7 @@ package com.kostyakopchan.qa.api.tests;
 
 import com.kostyakopchan.qa.api.base.BaseApiTest;
 import com.kostyakopchan.qa.api.models.User;
+import com.kostyakopchan.qa.api.utils.ConfigReader;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
@@ -24,7 +25,7 @@ public class UpdateUserApiTest extends BaseApiTest {
         baseRequest()
                 .body(user)
                 .when()
-                .put(USERS_ENDPOINT + "/2")
+                .put(ConfigReader.getProperty("base.url") + "/2")
                 .then()
                 .log().all()
                 .statusCode(200)
@@ -42,7 +43,7 @@ public class UpdateUserApiTest extends BaseApiTest {
         baseRequest()
                 .log().all()
                 .when()
-                .delete(USERS_ENDPOINT + "/2")
+                .delete(ConfigReader.getProperty("base.url") + "/2")
                 .then()
                 .log().all()
                 .statusCode(204)

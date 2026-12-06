@@ -1,5 +1,6 @@
 package com.kostyakopchan.qa.api.base;
 
+import com.kostyakopchan.qa.api.utils.ConfigReader;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
@@ -11,7 +12,7 @@ public class BaseApiTest {
 
     @BeforeClass
     public void setUp() {
-        RestAssured.baseURI = "https://reqres.in";
+        RestAssured.baseURI = ConfigReader.getProperty("base.url");
     }
 
     protected RequestSpecification baseRequest() {
@@ -19,6 +20,4 @@ public class BaseApiTest {
                 .log().all()
                 .contentType(ContentType.JSON);
     }
-
-    protected static final String USERS_ENDPOINT = "/api/users";
 }

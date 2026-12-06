@@ -2,15 +2,14 @@ package com.kostyakopchan.qa.api.tests;
 
 import com.kostyakopchan.qa.api.base.BaseApiTest;
 import com.kostyakopchan.qa.api.models.User;
+import com.kostyakopchan.qa.api.utils.ConfigReader;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
 
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.notNullValue;
-import static org.testng.AssertJUnit.assertEquals;
-import static org.testng.AssertJUnit.assertNotNull;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertNotNull;
 
 public class CreateUserApiTest extends BaseApiTest {
 
@@ -20,12 +19,13 @@ public class CreateUserApiTest extends BaseApiTest {
     @Test
     public void shouldCreateUser() {
 
-        User user = new User("morpheus", "leader");
+        User user = new User(ConfigReader.getProperty("default.user.name"),
+        "default.user.job");
 
             User responseUser = baseRequest()
                     .body(user)
                     .when()
-                    .post(USERS_ENDPOINT)
+                    .post(ConfigReader.getProperty("users.endpoint"))
                     .then()
                     .log().all()
                     .statusCode(201)

@@ -1,6 +1,7 @@
 package com.kostyakopchan.qa.api.tests;
 
 import com.kostyakopchan.qa.api.base.BaseApiTest;
+import com.kostyakopchan.qa.api.utils.ConfigReader;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
@@ -18,7 +19,7 @@ public class GetUserApiTest extends BaseApiTest {
     public void shouldGetUserById() {
         baseRequest()
                 .when()
-                .get(USERS_ENDPOINT + "/2")
+                .get(ConfigReader.getProperty("base.url") + "/2")
                 .then()
                 .log().all()
                 .statusCode(200)
