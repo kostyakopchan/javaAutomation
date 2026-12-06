@@ -1,6 +1,7 @@
 package com.kostyakopchan.qa.api.tests;
 
 import com.kostyakopchan.qa.api.base.BaseApiTest;
+import com.kostyakopchan.qa.api.data.UserDataProvider;
 import com.kostyakopchan.qa.api.models.User;
 import com.kostyakopchan.qa.api.utils.ConfigReader;
 import io.qameta.allure.Description;
@@ -16,11 +17,10 @@ public class CreateUserApiTest extends BaseApiTest {
     @Feature("User API")
     @Story("Create new user")
     @Description("Verify that POST request creates user")
-    @Test
-    public void shouldCreateUser() {
+    @Test(dataProvider = "userDataFromCsv", dataProviderClass = UserDataProvider.class)
+    public void shouldCreateUser(String name, String job) {
 
-        User user = new User(ConfigReader.getProperty("default.user.name"),
-                ConfigReader.getProperty("default.user.job"));
+        User user = new User(name, job);
 
             User responseUser = baseRequest()
                     .body(user)
@@ -33,8 +33,8 @@ public class CreateUserApiTest extends BaseApiTest {
                     .as(User.class);
 
 
-        assertEquals(responseUser.getName(), "morpheus");
-        assertEquals(responseUser.getJob(), "leader");
+        assertEquals(responseUser.getName(), name);
+        assertEquals(responseUser.getJob(), job);
         assertNotNull(responseUser.getId());
         assertNotNull(responseUser.getCreatedAt());
     }
