@@ -20,7 +20,7 @@ public class CreateUserApiTest extends BaseApiTest {
     public void shouldCreateUser() {
 
         User user = new User(ConfigReader.getProperty("default.user.name"),
-        "default.user.job");
+                ConfigReader.getProperty("default.user.job"));
 
             User responseUser = baseRequest()
                     .body(user)

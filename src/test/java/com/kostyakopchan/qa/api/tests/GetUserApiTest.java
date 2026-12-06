@@ -19,7 +19,7 @@ public class GetUserApiTest extends BaseApiTest {
     public void shouldGetUserById() {
         baseRequest()
                 .when()
-                .get(ConfigReader.getProperty("base.url") + "/2")
+                .get(ConfigReader.getProperty("users.endpoint") + "/2")
                 .then()
                 .log().all()
                 .statusCode(200)
