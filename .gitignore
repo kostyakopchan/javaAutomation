@@ -17,3 +17,7 @@ Thumbs.db
 target/allure-results/
 allure-report/
 /.allure/
+
+# Logs
+logs/
+*.log
