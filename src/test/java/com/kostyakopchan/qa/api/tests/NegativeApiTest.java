@@ -16,8 +16,7 @@ import static org.hamcrest.Matchers.equalTo;
 @Story("Negative API tests")
 public class NegativeApiTest extends BaseApiTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(CreateUserApiTest.class);
-
+    private static final Logger logger = LoggerFactory.getLogger(NegativeApiTest.class);
 
     @DataProvider(name = "nonExistentUserIds")
     public static Object[][] provideNonExistentUserIds() {
@@ -32,8 +31,7 @@ public class NegativeApiTest extends BaseApiTest {
     @Description("Verify that non existing user returns error while GET")
     @Test
     public void shouldReturn404WhenUserNotFound() {
-
-        logger.info("Searching for unexistent user");
+        logger.info("Searching for non-existent user");
 
         baseRequest()
                 .log().all()
@@ -44,14 +42,12 @@ public class NegativeApiTest extends BaseApiTest {
                 .statusCode(404);
 
         logger.info("Success. User not found");
-
     }
 
     @Description("Verify that non existing user returns error while DELETE")
     @Test
     public void shouldReturn204WhenDeleteNonExistentUser() {
-
-        logger.info("Deleting unexistent user");
+        logger.info("Deleting non-existent user");
 
         baseRequest()
                 .log().all()
@@ -62,14 +58,12 @@ public class NegativeApiTest extends BaseApiTest {
                 .statusCode(204);
 
         logger.info("Success. User wasn't deleted");
-
     }
 
     @Description("Verify that various non existing users return error")
     @Test(dataProvider = "nonExistentUserIds")
     public void shouldReturn404ForVariousNonExistentIds(String userId) {
-
-        logger.info("Searching for unexistent user");
+        logger.info("Searching for non-existent user");
 
         baseRequest()
                 .log().all()
@@ -80,6 +74,5 @@ public class NegativeApiTest extends BaseApiTest {
                 .statusCode(404);
 
         logger.info("Success. User not found");
-
     }
 }

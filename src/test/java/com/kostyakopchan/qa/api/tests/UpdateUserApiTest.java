@@ -16,17 +16,14 @@ import static org.hamcrest.Matchers.notNullValue;
 
 public class UpdateUserApiTest extends BaseApiTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(CreateUserApiTest.class);
-
+    private static final Logger logger = LoggerFactory.getLogger(UpdateUserApiTest.class);
 
     @Feature("User API")
     @Story("Update user by ID")
     @Description("Verify that PUT request changes user")
     @Test
     public void shouldUpdateUser() {
-
         logger.info("Trying to update user");
-
 
         User user = new User("morpheus", "zion resident");
 
@@ -42,7 +39,6 @@ public class UpdateUserApiTest extends BaseApiTest {
                 .body("updatedAt", notNullValue());
 
         logger.info("Success. User was updated.");
-
     }
 
     @Feature("User API")
@@ -50,7 +46,6 @@ public class UpdateUserApiTest extends BaseApiTest {
     @Description("Verify that DELETE request removes user")
     @Test
     public void shouldDeleteUser() {
-
         logger.info("Trying to delete user");
 
         baseRequest()
@@ -63,6 +58,5 @@ public class UpdateUserApiTest extends BaseApiTest {
                 .body(blankOrNullString());
 
         logger.info("Success. User was deleted.");
-
     }
 }

@@ -14,8 +14,7 @@ import static org.hamcrest.Matchers.notNullValue;
 
 public class GetUserApiTest extends BaseApiTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(CreateUserApiTest.class);
-
+    private static final Logger logger = LoggerFactory.getLogger(GetUserApiTest.class);
 
     @Feature("User API")
     @Story("Get user by ID")

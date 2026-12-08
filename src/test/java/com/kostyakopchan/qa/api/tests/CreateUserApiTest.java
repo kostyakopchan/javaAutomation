@@ -44,6 +44,5 @@ public class CreateUserApiTest extends BaseApiTest {
         assertNotNull(responseUser.getCreatedAt());
 
         logger.info("User created successfully with ID: {}", responseUser.getId());
-
     }
 }
