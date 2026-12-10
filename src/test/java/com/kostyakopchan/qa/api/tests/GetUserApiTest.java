@@ -14,7 +14,7 @@ import static org.hamcrest.Matchers.notNullValue;
 
 public class GetUserApiTest extends BaseApiTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(GetUserApiTest.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(GetUserApiTest.class);
 
     @Feature("User API")
     @Story("Get user by ID")
@@ -22,7 +22,7 @@ public class GetUserApiTest extends BaseApiTest {
     @Test
     public void shouldGetUserById() {
 
-        logger.info("Getting user with ID - 2");
+        LOGGER.info("Getting user with ID - 2");
 
         baseRequest()
                 .when()
@@ -35,7 +35,7 @@ public class GetUserApiTest extends BaseApiTest {
                 .body("data.first_name", notNullValue())
                 .body("data.last_name", notNullValue());
 
-        logger.info("User received");
+        LOGGER.info("User received");
 
     }
 }

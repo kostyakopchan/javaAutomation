@@ -34,7 +34,7 @@ import static io.restassured.RestAssured.given;
  */
 public class BaseApiTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(BaseApiTest.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(BaseApiTest.class);
 
     /**
      * Sets up REST Assured configuration before test class execution.
@@ -42,9 +42,9 @@ public class BaseApiTest {
      */
     @BeforeClass
     public void setUp() {
-        logger.info("Starting API tests setup");
+        LOGGER.info("Starting API tests setup");
         RestAssured.baseURI = ConfigReader.getProperty("base.url");
-        logger.info("Base URI set to: {}", RestAssured.baseURI);
+        LOGGER.info("Base URI set to: {}", RestAssured.baseURI);
     }
 
     /**

@@ -25,7 +25,7 @@ import static org.testng.Assert.assertNotNull;
  */
 public class CreateUserApiTest extends BaseApiTest {
 
-    private static final Logger logger = LoggerFactory.getLogger(CreateUserApiTest.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(CreateUserApiTest.class);
 
     /**
      * Validates user creation with provided name and job.
@@ -46,7 +46,7 @@ public class CreateUserApiTest extends BaseApiTest {
     @Description("Verify that POST request creates user")
     @Test(dataProvider = "userDataFromCsv", dataProviderClass = UserDataProvider.class)
     public void shouldCreateUser(String name, String job) {
-        logger.info("Creating user with name: {}, job: {}", name, job);
+        LOGGER.info("Creating user with name: {}, job: {}", name, job);
 
         User user = new User(name, job);
 
@@ -66,6 +66,6 @@ public class CreateUserApiTest extends BaseApiTest {
         assertNotNull(responseUser.getId());
         assertNotNull(responseUser.getCreatedAt());
 
-        logger.info("User created successfully with ID: {}", responseUser.getId());
+        LOGGER.info("User created successfully with ID: {}", responseUser.getId());
     }
 }

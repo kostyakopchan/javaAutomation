@@ -16,7 +16,7 @@ import java.util.List;
 public class CartPage {
     private WebDriver driver;
 
-    @FindBy(id="cart_contents_container")
+    @FindBy(id = "cart_contents_container")
     private WebElement cartContainer;
 
     public CartPage(WebDriver webDriver) {
