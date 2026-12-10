@@ -10,8 +10,6 @@ import org.slf4j.LoggerFactory;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import static org.hamcrest.Matchers.equalTo;
-
 @Feature("User API")
 @Story("Negative API tests")
 public class NegativeApiTest extends BaseApiTest {
