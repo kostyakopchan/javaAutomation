@@ -52,7 +52,6 @@ public class User {
     /**
      * Getter for user's name.
      *
-     *
      * @return user's name
      */
     public String getName() {
@@ -66,7 +65,6 @@ public class User {
 
     /**
      * Getter for user's job.
-     *
      *
      * @return user's job
      */
@@ -82,7 +80,6 @@ public class User {
     /**
      * Getter for user's ID.
      *
-     *
      * @return user's ID
      */
     public String getId() {
@@ -96,7 +93,6 @@ public class User {
 
     /**
      * Getter for user's creation date and time.
-     *
      *
      * @return user's creation date and time
      */
@@ -112,7 +108,6 @@ public class User {
     /**
      * Getter for user's update date and time.
      *
-     *
      * @return user's update date and time
      */
     public String getUpdatedAt() {
@@ -127,14 +122,13 @@ public class User {
     /**
      * Getter for support field in response body.
      *
-     *
      * @return support info from response body
      */
     public Support getSupport() {
         return this.support;
     }
 
-    /** Support field setter */
+    /** Setter for Support field */
     public void setSupport(Support support) {
         this.support = support;
     }

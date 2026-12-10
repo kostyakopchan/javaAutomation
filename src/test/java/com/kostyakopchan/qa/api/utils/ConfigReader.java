@@ -21,13 +21,6 @@ import java.util.Properties;
  */
 public class ConfigReader {
 
-    /**
-     * Retrieves property value by key from configuration file.
-     *
-     * @param key property key to retrieve
-     * @return property value or null if key not found
-     * @throws RuntimeException if configuration file cannot be loaded
-     */
     private static Properties properties;
 
     static {
@@ -54,6 +47,13 @@ public class ConfigReader {
         }
     }
 
+    /**
+     * Retrieves property value by key from configuration file.
+     *
+     * @param key property key to retrieve
+     * @return property value or null if key not found
+     * @throws RuntimeException if configuration file cannot be loaded
+     */
     public static String getProperty(String key) {
         return properties.getProperty(key);
     }
