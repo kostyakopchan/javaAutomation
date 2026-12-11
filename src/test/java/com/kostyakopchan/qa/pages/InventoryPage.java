@@ -18,7 +18,7 @@ public class InventoryPage {
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
-    @FindBy(id="inventory_container")
+    @FindBy(id = "inventory_container")
     private WebElement inventoryContainer;
 
     public InventoryPage(WebDriver webDriver) {

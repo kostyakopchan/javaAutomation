@@ -8,13 +8,13 @@ import org.openqa.selenium.support.PageFactory;
 public class LoginPage {
     protected WebDriver driver;
 
-    @FindBy(id="user-name")
+    @FindBy(id = "user-name")
     private WebElement usernameInput;
 
-    @FindBy(css="#password")
+    @FindBy(css = "#password")
     private WebElement passwordInput;
 
-    @FindBy(id="login-button")
+    @FindBy(id = "login-button")
     private WebElement loginButton;
 
     @FindBy(css = "[data-test='error']")

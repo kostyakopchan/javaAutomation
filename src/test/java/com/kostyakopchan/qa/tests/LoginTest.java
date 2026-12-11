@@ -26,7 +26,7 @@ public class LoginTest extends BaseTest {
     public void testLoginWithInvalidCredentials() {
         LoginPage loginPage = new LoginPage(driver);
 
-        if (loginPage.isLoginPageLoaded()){
+        if (loginPage.isLoginPageLoaded()) {
             loginPage.login("wrong_user", "wrong_password");
 
             String errorMessage = loginPage.getErrorMessage();
@@ -42,7 +42,7 @@ public class LoginTest extends BaseTest {
     public void testLoginWithValidCredentials() {
         LoginPage loginPage = new LoginPage(driver);
 
-        if (loginPage.isLoginPageLoaded()){
+        if (loginPage.isLoginPageLoaded()) {
             loginPage.login("standard_user", "secret_sauce");
 
             Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"), "Login unsucceeded.");

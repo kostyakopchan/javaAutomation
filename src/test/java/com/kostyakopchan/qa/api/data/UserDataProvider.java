@@ -4,12 +4,20 @@ import com.opencsv.CSVReader;
 import com.opencsv.exceptions.CsvException;
 import org.testng.annotations.DataProvider;
 
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.List;
 
+/**
+ * Provides test data for API tests from CSV files.
+ *
+ * <p>Reads user data from CSV files located in test resources directory.
+ * Supports parallel test execution with thread-safe data provision.</p>
+ *
+ * @see org.testng.annotations.DataProvider
+ * @since 1.0
+ */
 public class UserDataProvider {
 
     @DataProvider(name = "userDataFromCsv")
