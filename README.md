@@ -127,5 +127,5 @@ flowchart LR
 **Константин Копчан**
 
 - GitHub: [@kostyakopchan](https://github.com/kostyakopchan)
-- LinkedIn: Konstantin Kopchan
+- LinkedIn: [Konstantin Kopchan](https://www.linkedin.com/in/konstantin-kopchan/)
 - Telegram: @k_kopchan
